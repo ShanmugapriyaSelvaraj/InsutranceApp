@@ -1,1 +1,33 @@
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+h1 {
+  font-size: 50px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  color: darkslategray;
+}
+body {
+  background-color: #f8f9fa;
+}
 
+.card {
+  border-radius: 12px;
+}
+
+h4 {
+  font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #e9f5ff;
+}
+
+.btn {
+  font-weight: 600;
+}
