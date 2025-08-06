@@ -22,12 +22,13 @@ const InsurancePage = () => {
     claim_date: "",
     amount_claimed: "",
     documents: "",
-    applicant_id: "", // Added applicant_id for claims
+    applicant_id: "",
   };
 
   const [applicant, setApplicant] = useState(initialApplicantState);
   const [claims, setClaims] = useState([]);
   const [newClaim, setNewClaim] = useState(initialClaimState);
+  const [applicantId, setApplicantId] = useState("");
 
   useEffect(() => {
     fetchClaims();
@@ -57,8 +58,8 @@ const InsurancePage = () => {
       .then((res) => {
         alert("Applicant details saved successfully");
 
-        // If backend returns applicant_id, set it to newClaim
         if (res.data?.applicant_id) {
+          setApplicantId(res.data.applicant_id);
           setNewClaim({ ...initialClaimState, applicant_id: res.data.applicant_id });
         }
 
@@ -70,21 +71,28 @@ const InsurancePage = () => {
   const handleClear = () => {
     setApplicant(initialApplicantState);
     setNewClaim(initialClaimState);
+    setApplicantId("");
   };
 
   const handleAddClaim = () => {
+    if (!applicantId) {
+      alert("Please save applicant details first.");
+      return;
+    }
+
     if (!newClaim.type_of_claim || !newClaim.claim_date || !newClaim.amount_claimed) {
       alert("Please fill in all claim fields before submitting.");
       return;
     }
 
-    console.log("Payload sent to backend:", newClaim);
+    const claimPayload = { ...newClaim, applicant_id: applicantId };
+    console.log("Payload sent to backend:", claimPayload);
 
     axios
-      .post("http://localhost:8084/api/claims", newClaim)
+      .post("http://localhost:8084/api/claims", claimPayload)
       .then(() => {
         alert("Claim added successfully");
-        setNewClaim({ ...initialClaimState, applicant_id: newClaim.applicant_id });
+        setNewClaim({ ...initialClaimState, applicant_id: applicantId });
         fetchClaims();
       })
       .catch((err) => console.error("Error adding claims:", err.response?.data || err));
@@ -224,15 +232,18 @@ const InsurancePage = () => {
           <table className="table table-bordered table-hover">
             <thead className="table-light">
               <tr>
+                <th>Applicant ID</th>
                 <th>Type of Claim</th>
                 <th>Claim Date</th>
                 <th>Amount Claimed</th>
                 <th>Supporting Documents</th>
+
               </tr>
             </thead>
             <tbody>
               {claims.map((c) => (
                 <tr key={c.id}>
+                  <td>{c.applicant_id}</td>
                   <td>{c.type_of_claim}</td>
                   <td>{c.claim_date}</td>
                   <td>{c.amount_claimed}</td>
@@ -240,6 +251,7 @@ const InsurancePage = () => {
                 </tr>
               ))}
               <tr>
+                <td>{applicantId }</td>
                 <td>
                   <input
                     type="text"
@@ -278,6 +290,7 @@ const InsurancePage = () => {
                 </td>
               </tr>
             </tbody>
+
           </table>
           <div className="text-end">
             <button className="btn btn-success mt-2" onClick={handleAddClaim}>
@@ -289,8 +302,10 @@ const InsurancePage = () => {
 
       {/* Action Buttons */}
       <div className="d-flex justify-content-center mt-3">
-        <Link to={`/View/${applicant.id}`}className="btn btn-primary me-2 w-25">View</Link>
-        <button className="btn btn-warning me-2 w-25">Edit</button>
+        <Link to={`/View/${applicantId}`} className="btn btn-primary me-2 w-25">
+          View
+        </Link>
+        <Link to={`/Edit/${applicantId}`}>Edit</Link>
         <button className="btn btn-secondary w-25" onClick={handleClear}>
           Clear
         </button>
