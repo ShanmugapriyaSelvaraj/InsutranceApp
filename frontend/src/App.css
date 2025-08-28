@@ -1,1 +1,70 @@
 
+<<<<<<< Updated upstream
+=======
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+* {
+  font-family: 'Lora', sans-serif;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+h1 {
+  font-size: 50px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  color: darkslategray;
+}
+body {
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+h4 {
+  font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #e9f5ff;
+}
+
+.btn {
+  font-weight: 600;
+}
+.btn-custom {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  color: white;
+}
+
+.btn-custom.submit {
+  background-color: #007bff;
+}
+
+.btn-custom.view {
+  background-color: #28a745;
+}
+
+.btn-custom.edit {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.btn-custom.clear {
+  background-color: #6c757d;
+}
+
+.btn-custom:hover {
+  opacity: 0.9;
+}
+
+>>>>>>> Stashed changes
